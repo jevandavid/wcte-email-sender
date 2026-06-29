@@ -679,7 +679,13 @@ Spotlight Dance Center,admin@spotlightdance.com"></textarea>
   <div id="tab-preview" class="panel">
     <div class="section-label">Email Preview</div>
     <div class="tools-row" style="margin-bottom:12px;">
-      <label style="font-size:12px;color:var(--text-dim);font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;">Preview as:</label>
+      <label style="font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);">Template:</label>
+      <select id="templateSelect" onchange="refreshPreview()" class="field" style="padding:8px 12px;font-size:13px;min-width:220px;border-radius:6px;">
+        <option value="regional">Regional Welcome</option>
+        <option value="nationals_vabeach">Nationals — Virginia Beach</option>
+        <option value="nationals_mystic">Nationals — Mystic, CT</option>
+      </select>
+      <label style="font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);margin-left:10px;">Preview as:</label>
       <select id="previewStudio" onchange="refreshPreview()" class="field" style="padding:8px 12px;font-size:13px;min-width:200px;border-radius:6px;">
         <option value="">— Studio Name —</option>
       </select>
@@ -918,18 +924,27 @@ function getEventData() {
 // ═══════════════════════════════════════
 // PREVIEW
 // ═══════════════════════════════════════
+function getActiveTemplate() {
+  const sel = document.getElementById('templateSelect');
+  return sel ? sel.value : 'regional';
+}
+function buildEmailForTemplate(templateKey, studioName, event) {
+  if (templateKey === 'nationals_vabeach') return buildVirginiaBeachEmail(studioName, event);
+  if (templateKey === 'nationals_mystic')  return buildMysticEmail(studioName, event);
+  return buildRegionalEmail(studioName, event);
+}
 function refreshPreview() {
   const studioName = document.getElementById('previewStudio').value || 'Your Studio';
-  const html = generateEmailHTML(studioName, getEventData());
+  const html = buildEmailForTemplate(getActiveTemplate(), studioName, getEventData());
   const frame = document.getElementById('previewFrame');
   const doc = frame.contentDocument || frame.contentWindow.document;
   doc.open(); doc.write(html); doc.close();
 }
 
 // ═══════════════════════════════════════
-// EMAIL TEMPLATE — MODULE 2 WCTE BRAND
+// EMAIL TEMPLATE — REGIONAL WELCOME (WCTE BRAND)
 // ═══════════════════════════════════════
-function generateEmailHTML(studioName, event) {
+function buildRegionalEmail(studioName, event) {
   const sn = studioName || 'Your Studio';
   const en = event.name        || 'WCTE Dance Competition';
   const sd = event.startDate   || 'TBD';
@@ -1275,6 +1290,957 @@ function generateEmailHTML(studioName, event) {
 }
 
 // ═══════════════════════════════════════
+// EMAIL TEMPLATE — NATIONALS: VIRGINIA BEACH
+// Source: Pre_Event_Director_Virginia_Beach.docx
+// ═══════════════════════════════════════
+function buildVirginiaBeachEmail(studioName, event) {
+  const sn = studioName || 'Your Studio';
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WCTE National Championship — Virginia Beach</title>
+</head>
+<body style="margin:0;padding:0;background-color:#1a0f4a;font-family:Arial,Helvetica,sans-serif;">
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#1a0f4a;background-image:linear-gradient(160deg,#2d1b6b 0%,#1a0f4a 50%,#13111f 100%);padding:32px 16px;">
+<tr><td align="center">
+<table width="620" cellpadding="0" cellspacing="0" border="0" style="max-width:620px;width:100%;">
+
+<!-- ═══ HEADER ═══ -->
+<tr><td style="background:linear-gradient(135deg,#2d1b6b 0%,#1a0f4a 100%);padding:36px 40px 30px;border-radius:10px 10px 0 0;border-bottom:2px solid #e91e8c;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td valign="middle">
+      <div style="font-family:Arial,sans-serif;font-size:10px;letter-spacing:0.28em;color:#a87ee8;text-transform:uppercase;font-weight:700;margin-bottom:12px;">World-Class Talent Experience</div>
+      <img src="https://i.imgur.com/dVRhs1J.png" alt="WCTE" width="160" style="display:block;height:auto;margin-bottom:4px;mix-blend-mode:screen;">
+    </td>
+    <td align="right" valign="middle">
+      <div style="font-family:Arial,sans-serif;font-size:10px;letter-spacing:0.14em;color:#7c4fd4;text-transform:uppercase;text-align:right;line-height:2.0;font-weight:600;">National Championship<br><span style="color:#a87ee8;">2026 Season</span></div>
+    </td>
+  </tr></table>
+</td></tr>
+
+<!-- ═══ HERO / GREETING ═══ -->
+<tr><td style="background:linear-gradient(135deg,#22145c 0%,#2d1b6b 100%);padding:28px 40px 30px;">
+  <div style="font-family:Arial,sans-serif;font-size:10px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:10px;">Welcome</div>
+  <div style="font-family:Arial Black,Arial,sans-serif;font-size:24px;font-weight:900;color:#ffffff;line-height:1.2;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.01em;">
+    Greetings,<br><span style="color:#e91e8c;">${sn}</span>
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:14px;color:rgba(255,255,255,0.8);line-height:1.75;margin-bottom:14px;">
+    Welcome to the <strong style="color:#ffffff;">World-Class Talent Experience National Championship</strong> in Virginia Beach, Virginia! We are thrilled to have you join us for an unforgettable week of dance, inspiration, friendship, and celebration.
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Your National Championship Experience Includes:</div>
+  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Complimentary Master Classes</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Championship Participant Gifts</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Themed Days &amp; Activities</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">FREE High-Definition Digital Routine Videos</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">The World-Class Opening Number</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">National Title Showcase</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Fun &amp; Friendly Competition</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">The World-Class Elite Event</td>
+    </tr></table></td></tr>
+  </table>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.7;margin-top:14px;">Please review the National Championship Event Overview and share it with your dancers and families.</div>
+  <div style="margin-top:12px;margin-bottom:4px;">
+    <a href="https://hub.wctedance.com/docs/event-overview-va.pdf" style="display:inline-block;background:linear-gradient(135deg,#e91e8c 0%,#c01070 100%);color:#ffffff;font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-decoration:none;padding:12px 28px;border-radius:30px;text-transform:uppercase;box-shadow:0 4px 16px rgba(233,30,140,0.35);">&#8681; Download Event Overview</a>
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.7;margin-top:12px;">If you have any questions, please contact our office at <a href="mailto:info@wctedance.com" style="color:#e91e8c;">info@wctedance.com</a>.</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.7;margin-top:10px;">Thank you for joining the EXPERIENCE. We cannot wait to celebrate with you in Virginia Beach and continue to inspire the next generation of dancers.</div>
+</td></tr>
+
+<!-- ═══ EVENT DETAILS CARD ═══ -->
+<tr><td style="background:#13111f;padding:0;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td style="background:linear-gradient(135deg,#e91e8c 0%,#c01070 100%);padding:12px 20px;">
+        <div style="font-family:Arial,sans-serif;font-size:10px;letter-spacing:0.2em;color:rgba(255,255,255,0.9);text-transform:uppercase;font-weight:700;">Competition Location</div>
+      </td>
+    </tr>
+  </table>
+  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td style="padding:12px 20px 12px;vertical-align:top;">
+        <div style="font-family:Arial Black,Arial,sans-serif;font-size:15px;color:#ffffff;font-weight:900;text-transform:uppercase;margin-bottom:4px;">The Sandler Center for the Performing Arts</div>
+        <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5;margin-bottom:10px;">201 Market Street, Virginia Beach, VA 23462</div>
+        <div style="font-family:Arial Black,Arial,sans-serif;font-size:14px;color:#e91e8c;font-weight:900;">July 6&#8211;9, 2026</div>
+      </td>
+    </tr>
+  </table>
+  <div style="margin:0;padding:0 20px 20px;">
+    <div style="background:rgba(124,79,212,0.2);border-left:3px solid #7c4fd4;padding:12px 16px;border-radius:0 6px 6px 0;">
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.75);line-height:1.65;">
+        Please refer to the enclosed venue policies and procedures and kindly share this information with your studio families. We request that all dancers and families going to the dressing room areas enter the Performing Arts Center through the <strong style="color:#ffffff;">side cast entrance</strong>, which provides direct access to the dressing rooms. Dance bags, food, and beverages are permitted through the cast entrance and are allowed only in the dressing room areas. <strong style="color:#ffffff;">If you enter through the front lobby doors, bags will be checked.</strong>
+      </div>
+    </div>
+  </div>
+</td></tr>
+
+<!-- DIVIDER -->
+<tr><td style="background:#13111f;padding:0 20px;"><div style="border-top:1px solid rgba(255,255,255,0.07);"></div></td></tr>
+
+<!-- ═══ COMPETITION SCHEDULE ═══ -->
+<tr><td style="background:#13111f;padding:12px 20px 0;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Competition Event Schedule</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:14px;">
+    Studio competition schedules have been posted to your Studio Account. Please log into your Studio Account and navigate to the <strong style="color:#ffffff;">National Routines</strong> section to view your scheduled performance day and time.
+  </div>
+  <div style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:6px;padding:12px 16px;margin-bottom:14px;">
+    <div style="font-family:Arial,sans-serif;font-size:12px;color:#fde68a;line-height:1.65;">
+      <strong style="color:#fbbf24;">Entry Revision Deadline:</strong> Thursday, June 25, 2026 (5:00 PM). All revision requests must be submitted via email to <a href="mailto:info@wctedance.com" style="color:#fde68a;">info@wctedance.com</a> by the deadline date. Onsite entry revisions and schedule change requests cannot be accommodated. We appreciate your understanding and cooperation.
+    </div>
+  </div>
+</td></tr>
+
+<!-- DIVIDER -->
+<tr><td style="background:#13111f;padding:0 20px;"><div style="border-top:1px solid rgba(255,255,255,0.07);"></div></td></tr>
+
+<!-- ═══ VIP ACCESS ═══ -->
+<tr><td style="background:#13111f;padding:12px 20px 0;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">National Championship VIP Access</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:14px;">
+    VIP access is available for approved Studio Directors, Instructors, and Choreographers. Approved representatives will receive <strong style="color:#ffffff;">VIP credentials</strong> during Studio Check-In. VIP credentials grant access to backstage areas and all Master Classes throughout the event.
+  </div>
+</td></tr>
+
+<!-- ═══ MUSIC — ACCENT BAND ═══ -->
+<tr><td style="background:linear-gradient(135deg,#2d1b6b 0%,#4a2da0 100%);padding:16px 20px;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#a87ee8;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Music Submission</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.75;">
+    Studios must upload all music in <strong style="color:#ffffff;">MP3 format</strong> through their Studio Account. Please verify that music has been properly assigned to each routine prior to arrival. We strongly recommend bringing a backup copy of all music on a labeled USB drive as a precaution.
+  </div>
+</td></tr>
+
+<!-- ═══ DRESSING ROOMS ═══ -->
+<tr><td style="background:#13111f;padding:12px 20px 0;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Dressing Room Areas</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:12px;">
+    Dressing room assignments will be designated by studio. Studio Directors should check in with front desk personnel upon arrival to receive their assigned dressing room location. Dressing room assignments will also be posted backstage.
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.5);line-height:1.7;margin-bottom:14px;border-left:2px solid #e91e8c;padding-left:12px;font-style:italic;">
+    To ensure a positive experience for all participants, dressing rooms will be monitored by WCTE staff and venue personnel. We kindly ask all studios to help keep these areas clean and free from damage.
+  </div>
+</td></tr>
+
+<!-- DIVIDER -->
+<tr><td style="background:#13111f;padding:0 20px;"><div style="border-top:1px solid rgba(255,255,255,0.07);"></div></td></tr>
+
+<!-- ═══ BACKSTAGE ETIQUETTE ═══ -->
+<tr><td style="background:#13111f;padding:12px 20px 0;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Backstage Etiquette</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:12px;">
+    Each act must check in with the Backstage Manager prior to performing. Please designate <strong style="color:#ffffff;">one dancer</strong> from each routine to check in and communicate the following:
+  </div>
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:14px;">
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Routine Name</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">On-Stage or Off-Stage Start</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Prop Information</td>
+    </tr></table></td></tr>
+  </table>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.5);line-height:1.7;margin-bottom:14px;border-left:2px solid #e91e8c;padding-left:12px;font-style:italic;">
+    Once checked in, your routine is officially confirmed and ready to perform. All dancers backstage are expected to demonstrate professionalism, respect, positive sportsmanship, and courtesy toward fellow performers, staff, and event personnel.
+  </div>
+</td></tr>
+
+<!-- DIVIDER -->
+<tr><td style="background:#13111f;padding:0 20px;"><div style="border-top:1px solid rgba(255,255,255,0.07);"></div></td></tr>
+
+<!-- ═══ THEME DAYS ═══ -->
+<tr><td style="background:#13111f;padding:12px 20px 0;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:10px;">Championship Theme Days</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:10px;">
+    Join the FUN and show your spirit throughout Nationals! Awards will be presented to the studio demonstrating the most Studio Spirit throughout the week.
+  </div>
+
+  <div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:12px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#2d1b6b,#4a2da0);padding:10px 16px;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;color:#a87ee8;text-transform:uppercase;">Monday, July 6 &#8212; Tropical Vibes</div>
+    <div style="padding:12px 16px;font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;">Bright colors, beachwear, sunshine, and island-inspired fun.</div>
+  </div>
+  <div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:12px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#2d1b6b,#4a2da0);padding:10px 16px;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;color:#a87ee8;text-transform:uppercase;">Tuesday, July 7 &#8212; Magic Awaits</div>
+    <div style="padding:12px 16px;font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;">A day of dreams, dance, and Disney-inspired fun. Dress as your favorite character, wear magical attire, and let the magic begin! Come dressed with your ears!</div>
+  </div>
+  <div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:12px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#2d1b6b,#4a2da0);padding:10px 16px;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;color:#a87ee8;text-transform:uppercase;">Wednesday, July 8 &#8212; Studio Spirit Takeover</div>
+    <div style="padding:12px 16px;font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;">It&#8217;s your studio&#8217;s time to shine! Show off your team pride with studio colors, creative spirit table decorations, themed attire, and spirited participation in our Nationals activities. Studios will have designated areas to set up their spirit tables &#8212; approximately 4&#8211;6 feet. <strong style="color:#ffffff;">No balloons, confetti, or glitter are allowed.</strong> Bring the energy, build the excitement, and compete for the ultimate Studio Spirit Award!</div>
+  </div>
+  <div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:14px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#2d1b6b,#4a2da0);padding:10px 16px;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;color:#a87ee8;text-transform:uppercase;">Thursday, July 9 &#8212; The Premiere Red Carpet Elite Event</div>
+    <div style="padding:12px 16px;font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;">Dress to impress as we celebrate the stars of the 2026 National Championship. Business casual attire is optional.</div>
+  </div>
+</td></tr>
+
+<!-- DIVIDER -->
+<tr><td style="background:#13111f;padding:0 20px;"><div style="border-top:1px solid rgba(255,255,255,0.07);"></div></td></tr>
+
+<!-- ═══ PARENT SHOWCASE ═══ -->
+<tr><td style="background:#13111f;padding:12px 20px 0;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Parent Showcase</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:14px;">
+    The Parent Showcase will be held after the final group awards ceremony during Nationals Week. Studios interested in participating must email <a href="mailto:info@wctedance.com" style="color:#e91e8c;">info@wctedance.com</a> to register by <strong style="color:#ffffff;">Friday, June 26, 2026</strong>. Routines must be no longer than <strong style="color:#ffffff;">1 to 1.5 minutes</strong> in length. Music must be emailed to our office prior to the event.
+  </div>
+</td></tr>
+
+<!-- ═══ NATIONAL TITLE SHOWCASE ═══ -->
+<tr><td style="background:#13111f;padding:0 20px;">
+  <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:24px;margin-bottom:14px;">
+    <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">National Title Showcase</div>
+    <div style="background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);border-radius:6px;padding:12px 16px;margin-bottom:14px;">
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:#fca5a5;line-height:1.65;">
+        <strong style="color:#f87171;">Kindly note:</strong> Registration for the 2026 Title Division has closed. No additional Title registration will be accepted.
+      </div>
+    </div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:14px;">The National Title Showcase consists of two components:</div>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr><td style="padding:4px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+        <td width="24" style="font-family:Arial,sans-serif;font-size:12px;color:#e91e8c;font-weight:700;vertical-align:top;">1.</td>
+        <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;"><strong style="color:#ffffff;">Standard Solo Performance</strong> during the dancer&#8217;s scheduled Solo Competition Session</td>
+      </tr></table></td></tr>
+      <tr><td style="padding:4px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+        <td width="24" style="font-family:Arial,sans-serif;font-size:12px;color:#e91e8c;font-weight:700;vertical-align:top;">2.</td>
+        <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;"><strong style="color:#ffffff;">Title Presentation Showcase</strong>, performed during the World-Class Elite Event on Thursday, July 9, 2026, at 11:00 AM</td>
+      </tr></table></td></tr>
+    </table>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.75;margin-top:12px;margin-bottom:8px;">Title Participants will:</div>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:14px;">
+      <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+        <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+        <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Introduce themselves</td>
+      </tr></table></td></tr>
+      <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+        <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+        <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Answer an age-appropriate dance-related question</td>
+      </tr></table></td></tr>
+      <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+        <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+        <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Perform a brief title presentation combination</td>
+      </tr></table></td></tr>
+    </table>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.75;margin-bottom:10px;">The Title Presentation Combination should be approximately <strong style="color:#ffffff;">20 seconds</strong> in length and must represent a different dance style than the dancer&#8217;s solo routine. Title Presentations are performed <strong style="color:#ffffff;">without music</strong> and in <strong style="color:#ffffff;">dance class attire</strong>.</div>
+    <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6;margin-bottom:10px;font-style:italic;">Please note: Any routine listed as &#8220;TITLE PRESENTATION&#8221; on the schedule refers to this portion of the competition.</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.75;">Semi-formal attire is recommended for the National Title Awards Presentation during the Elite Event.</div>
+  </div>
+</td></tr>
+
+<!-- ═══ PHOTOGENIC ═══ -->
+<tr><td style="background:#13111f;padding:0 20px;">
+  <div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:28px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#2d1b6b,#4a2da0);padding:11px 18px;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.14em;color:#a87ee8;text-transform:uppercase;">National Photogenic Division</div>
+    <div style="padding:12px 16px;">
+      <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.75;margin-bottom:10px;">Registered dancers may participate in the National Photogenic Competition. Photos must be submitted to the Front Lobby Registration Area.</div>
+      <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);"><strong style="color:#ffffff;">Registration Fee:</strong> $65 per photo entry.</div>
+    </div>
+  </div>
+</td></tr>
+
+<!-- ═══ OPENING NUMBER ═══ -->
+<tr><td style="background:#13111f;padding:0 20px;">
+  <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:24px;margin-bottom:14px;">
+    <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:10px;">World-Class Opening Number</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:12px;">We are excited to present our spectacular World-Class Opening Number! The Opening Number will premiere during the World-Class Elite Event on <strong style="color:#ffffff;">Thursday, July 9, 2026, at 11:00 AM</strong>.</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:14px;">All participating dancers are required to attend scheduled rehearsals throughout Nationals Week. Rehearsal schedules can be found in the enclosed National Event Overview. Please arrive on time and prepared for each rehearsal. We encourage dancers to bring water and snacks. Scheduled breaks will be provided.</div>
+    <div style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:6px;padding:12px 16px;margin-bottom:10px;">
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:#fde68a;line-height:1.65;">
+        <strong style="color:#fbbf24;">Important Notes:</strong> Registration has closed and no additional registration will be accepted. All rehearsals are mandatory. Dancers must check in upon arrival. Rehearsals are closed to the public, including parents, family members, Studio Directors, and instructors.
+      </div>
+    </div>
+    <div style="font-family:Arial Black,Arial,sans-serif;font-size:13px;color:#ffffff;font-weight:900;text-transform:uppercase;margin-bottom:8px;">Performance Attire</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:10px;">All dancers must wear <strong style="color:#ffffff;">all black dance attire</strong> for the Opening Number performance. Acceptable attire includes: black dance tops, black shorts, black leggings or pants, black leotards. Tights are optional.</div>
+  </div>
+</td></tr>
+
+<!-- ═══ MASTER CLASSES / AMBITION ═══ -->
+<tr><td style="background:linear-gradient(135deg,#2d1b6b 0%,#4a2da0 100%);padding:16px 20px;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#a87ee8;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Complimentary Master Classes</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.75;margin-bottom:12px;">
+    Registered dancers are encouraged to participate in our exciting lineup of Master Classes offered throughout the week. Master Classes are complimentary for all registered dancers, and no prior registration is required.
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.75;margin-bottom:12px;">
+    Family and friends may purchase an Observer Wristband for a one-time fee of <strong style="color:#ffffff;">$20</strong>, granting unlimited Master Class observation access throughout the event. Studio Directors and Instructors are welcome to observe and participate at no charge. We recommend wearing your VIP lanyard while observing Master Classes.
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.15);padding-top:14px;margin-top:14px;">
+    <div style="font-family:Arial Black,Arial,sans-serif;font-size:13px;color:#ffffff;font-weight:900;text-transform:uppercase;margin-bottom:8px;">AMBITION Apprentices</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.7;">2026 Regional AMBITION Apprentices who have registered and confirmed are invited to assist during designated Master Classes. Please arrive early to meet instructors and prepare for class. We encourage Apprentices to wear their official AMBITION Apprentice T-shirt when assisting. Refer to the National Event Overview for class schedules and dance styles.</div>
+  </div>
+</td></tr>
+
+<!-- ═══ ELITE EVENT ═══ -->
+<tr><td style="background:#13111f;padding:12px 20px 0;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">The Elite Event: The Premier Invitational Championship</div>
+  <div style="font-family:Arial Black,Arial,sans-serif;font-size:16px;color:#ffffff;font-weight:900;text-transform:uppercase;margin-bottom:10px;">World &amp; Class Division Eligible</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:12px;">
+    National Championships will culminate in <strong style="color:#ffffff;">The Elite Event</strong>, WCTE&#8217;s most prestigious and celebrated championship experience. This exclusive invitational event brings together the very best of the best from across the National Championship to compete for the honor of being crowned a National Division Champion.
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:12px;">
+    Throughout Nationals, the highest-scoring studios and routines in the World and Class Divisions will earn an invitation to return to the stage and re-compete in this extraordinary championship showcase. The Elite Event is designed to recognize excellence, celebrate achievement, and honor the inspiring talent that defines WCTE.
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6;margin-bottom:14px;font-style:italic;">
+    Please note: Final Elite Event eligibility by division is based on final event registration. To ensure a competitive championship experience, WCTE reserves the right to combine age groups, levels, or divisions in the event of limited studio representation or participation within a division.
+  </div>
+
+  <div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:14px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#2d1b6b,#4a2da0);padding:11px 18px;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.14em;color:#a87ee8;text-transform:uppercase;">Small Groups &amp; Large Groups &#8212; World and Class Divisions</div>
+    <div style="padding:12px 16px;">
+      <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:8px;">Invitations will be extended to the highest-scoring routines in the following divisions: Petite Small Groups &amp; Large Groups/Lines; Junior Small Groups &amp; Large Groups/Lines; Teen Small Groups &amp; Large Groups; Senior Small Groups &amp; Large Groups.</div>
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:6px;">Each studio may have no more than one entry invited in each division.</div>
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:6px;">In the event a division has limited studio representation or participation, WCTE reserves the right to combine divisions to ensure a meaningful and competitive championship experience.</div>
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;">All previous competition scores will be discarded. Elite Event adjudication will begin with a clean slate, and the routine earning the highest rank in its age and level division will be crowned the National Division Champion and honored with Grand Awards recognition.</div>
+    </div>
+  </div>
+
+  <div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:28px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#2d1b6b,#4a2da0);padding:11px 18px;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.14em;color:#a87ee8;text-transform:uppercase;">Line &amp; Production Divisions &#8212; Teen &amp; Senior</div>
+    <div style="padding:12px 16px;">
+      <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:8px;">Invitations will be extended to the highest-scoring entries in: Teen/Senior Line &#8212; World/Class; Teen/Senior Production &#8212; World/Class.</div>
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:6px;">Each studio may have no more than one entry invited in each age division.</div>
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:6px;">In the event a division has limited studio representation or participation, WCTE reserves the right to combine age groups, levels, Line divisions, Production divisions, or other Elite Event divisions as necessary.</div>
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;">Previous scores will be discarded, and champions will be determined solely by Elite Event adjudication. The highest-ranked routine in each division will be recognized as a National Division Champion and honored with Grand Awards recognition.</div>
+    </div>
+  </div>
+</td></tr>
+
+<!-- ═══ STUDIO OF THE YEAR ═══ -->
+<tr><td style="background:#13111f;padding:0 20px;">
+  <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:24px;margin-bottom:14px;">
+    <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Studio of the Year</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;">The coveted title of Studio of the Year will be awarded during The Elite Event. This distinguished honor recognizes exceptional achievement, consistency, and excellence throughout the National Championship. Studio of the Year will be calculated using each studio&#8217;s five highest-scoring group routines with four or more dancers and will be announced as part of this premier championship celebration.</div>
+  </div>
+</td></tr>
+
+<!-- ═══ LIVESTREAM ═══ -->
+<tr><td style="background:#13111f;padding:0 20px;">
+  <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:24px;margin-bottom:14px;">
+    <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Password-Protected Livestream</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.75;margin-bottom:14px;">
+      WCTE is pleased to offer a complimentary password-protected livestream of the competition. The livestream can be accessed through <strong style="color:#ffffff;">wctedance.com</strong>. The livestream will begin approximately 10 minutes prior to each competition session. Please feel free to share the password with your studio families and supporters.
+    </div>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td style="background:rgba(124,79,212,0.2);border:1px solid rgba(124,79,212,0.4);border-radius:6px;padding:10px 16px;">
+        <table cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+          <td style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.8);font-weight:600;">Livestream Password</td>
+          <td align="right"><span style="font-family:'Courier New',monospace;font-size:15px;font-weight:700;color:#ffffff;background:rgba(233,30,140,0.25);padding:5px 12px;border-radius:4px;letter-spacing:0.06em;border:1px solid rgba(233,30,140,0.4);">wctemagic!</span></td>
+        </tr></table>
+      </td>
+    </tr></table>
+  </div>
+</td></tr>
+
+<!-- ═══ SOUVENIRS / WCTE GOES GREEN / PHOTOGRAPHY ═══ -->
+<tr><td style="background:#13111f;padding:0 20px;">
+  <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:24px;margin-bottom:14px;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="48%" style="vertical-align:top;padding-right:14px;">
+        <div style="font-family:Arial Black,Arial,sans-serif;font-size:13px;color:#ffffff;font-weight:900;text-transform:uppercase;margin-bottom:8px;">National Championship Souvenirs</div>
+        <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;">Take home a piece of the National Championship experience! Official event souvenirs will be available for purchase in the lobby throughout the event.</div>
+      </td>
+      <td width="4%"></td>
+      <td width="48%" style="vertical-align:top;padding-left:14px;border-left:1px solid rgba(255,255,255,0.08);">
+        <div style="font-family:Arial Black,Arial,sans-serif;font-size:13px;color:#ffffff;font-weight:900;text-transform:uppercase;margin-bottom:8px;">WCTE Goes Green</div>
+        <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;">National Championship Programs will be available digitally and free of charge. QR codes posted throughout the venue will provide instant access to event schedules. Studio score sheets will be available through your Studio Account following the event. Judges&#8217; critiques will be available through the Studio Account to the Studio Director within 3&#8211;4 days following the conclusion of the event.</div>
+      </td>
+    </tr></table>
+  </div>
+</td></tr>
+
+<!-- ═══ PHOTOGRAPHY ═══ -->
+<tr><td style="background:#13111f;padding:0 20px;">
+  <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:24px;margin-bottom:14px;">
+    <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Photography &amp; Videography</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;">Every registered participant will receive complimentary high-definition digital videos and photos of their performances.</div>
+  </div>
+</td></tr>
+
+<!-- ═══ SANDLER CENTER VENUE POLICIES ═══ -->
+<!-- Source: Dance_Competition_Rules_-_Studios_2026.pdf — venue-authored, reproduced verbatim per WCTE policy -->
+<tr><td style="background:#13111f;padding:0 20px 24px;">
+  <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:24px;">
+    <div style="border:1px solid rgba(251,191,36,0.35);border-radius:10px;overflow:hidden;">
+      <div style="background:linear-gradient(135deg,#4a2da0 0%,#2d1b6b 100%);padding:12px 20px;border-bottom:2px solid #fbbf24;">
+        <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.2em;color:#fde68a;text-transform:uppercase;font-weight:700;">Venue-Issued Policy</div>
+        <div style="font-family:Arial Black,Arial,sans-serif;font-size:15px;color:#ffffff;font-weight:900;text-transform:uppercase;margin-top:4px;">Sandler Center Venue Policies</div>
+      </div>
+      <div style="padding:12px 20px;background:rgba(0,0,0,0.2);">
+        <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:14px;">
+          The Sandler Center for the Performing Arts has asked us to share the following venue policies with all studios and families:
+        </div>
+        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr><td style="padding:6px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="20" style="color:#fbbf24;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#8226;</td>
+            <td style="font-family:Arial,sans-serif;font-size:12.5px;color:rgba(255,255,255,0.78);line-height:1.65;">Food purchased from concessions is the only food allowed in the lobby. Outside food or beverages must be taken back to the dressing room areas or discarded. All outside food and drink must remain in the dressing rooms and must be brought in through the performers&#8217; entrance. Thermoses (Yeti, Stanley, etc.) must remain backstage and are not permitted in the lobby &#8212; if brought through the front door, you will be asked to check it at coat check, take it to your car, or take it to the dressing room.</td>
+          </tr></table></td></tr>
+          <tr><td style="padding:6px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="20" style="color:#fbbf24;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#8226;</td>
+            <td style="font-family:Arial,sans-serif;font-size:12.5px;color:rgba(255,255,255,0.78);line-height:1.65;">Only drinks purchased from concessions are allowed in the theater. No thermoses will be allowed in the house. There is never any food allowed in the theatre, on stage, including the wings backstage. No exceptions.</td>
+          </tr></table></td></tr>
+          <tr><td style="padding:6px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="20" style="color:#fbbf24;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#8226;</td>
+            <td style="font-family:Arial,sans-serif;font-size:12.5px;color:rgba(255,255,255,0.78);line-height:1.65;">Please keep the first-floor lobby area clear from rehearsing. Second and third floor lobbies may be used for rehearsing.</td>
+          </tr></table></td></tr>
+          <tr><td style="padding:6px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="20" style="color:#fbbf24;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#8226;</td>
+            <td style="font-family:Arial,sans-serif;font-size:12.5px;color:rgba(255,255,255,0.78);line-height:1.65;">There are never any balloons, confetti, sand, beach umbrellas, or open flames allowed in the Sandler Center.</td>
+          </tr></table></td></tr>
+          <tr><td style="padding:6px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="20" style="color:#fbbf24;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#8226;</td>
+            <td style="font-family:Arial,sans-serif;font-size:12.5px;color:rgba(255,255,255,0.78);line-height:1.65;">There is no open wifi available to participants, and charging of electronics can be limited by management.</td>
+          </tr></table></td></tr>
+          <tr><td style="padding:6px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="20" style="color:#fbbf24;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#8226;</td>
+            <td style="font-family:Arial,sans-serif;font-size:12.5px;color:rgba(255,255,255,0.78);line-height:1.65;">All dressing rooms will be labeled with the company name. Please do not change dressing rooms &#8212; assignments are based on the size of the full company. If you switch dressing rooms, you will be asked to move all your belongings once the other company arrives (subject to competition and number of studios attending).</td>
+          </tr></table></td></tr>
+          <tr><td style="padding:6px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="20" style="color:#fbbf24;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#8226;</td>
+            <td style="font-family:Arial,sans-serif;font-size:12.5px;color:rgba(255,255,255,0.78);line-height:1.65;">Shoes must be worn in all lobby and bathroom areas. Shoe undies, socks, tights, etc. do not count &#8212; the entirety of the foot must be covered by a hard sole. The Sandler Center will not be held responsible for injuries that occur from failure to follow this rule.</td>
+          </tr></table></td></tr>
+          <tr><td style="padding:6px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="20" style="color:#fbbf24;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#8226;</td>
+            <td style="font-family:Arial,sans-serif;font-size:12.5px;color:rgba(255,255,255,0.78);line-height:1.65;">Getting stage ready (hair, makeup, and costume changes) is strictly forbidden in the lobbies or bathrooms. This must be done in the dressing rooms only.</td>
+          </tr></table></td></tr>
+          <tr><td style="padding:6px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="20" style="color:#fbbf24;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#8226;</td>
+            <td style="font-family:Arial,sans-serif;font-size:12.5px;color:rgba(255,255,255,0.78);line-height:1.65;">All dream duffels, costumes, equipment, etc. must stay in the dressing room areas or backstage. Please do not bring these items into the lobby.</td>
+          </tr></table></td></tr>
+          <tr><td style="padding:6px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="20" style="color:#fbbf24;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#8226;</td>
+            <td style="font-family:Arial,sans-serif;font-size:12.5px;color:rgba(255,255,255,0.78);line-height:1.65;">Per Competition request and Sandler Center policy &#8212; no firearms are permitted at any time during the duration of the competition.</td>
+          </tr></table></td></tr>
+        </table>
+        <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;margin-top:14px;font-style:italic;">Thank you for helping us make this the most enjoyable experience for you. If you have any questions or concerns, please contact the manager.</div>
+      </div>
+    </div>
+  </div>
+</td></tr>
+
+<!-- ═══ SANDLER PARKING & PROP LOADING ═══ -->
+<tr><td style="background:#13111f;padding:0 20px 24px;">
+  <div style="border:1px solid rgba(251,191,36,0.35);border-radius:10px;overflow:hidden;margin-top:16px;">
+    <div style="background:linear-gradient(135deg,#4a2da0 0%,#2d1b6b 100%);padding:12px 20px;border-bottom:2px solid #fbbf24;">
+      <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.2em;color:#fde68a;text-transform:uppercase;font-weight:700;">Venue-Issued Policy</div>
+      <div style="font-family:Arial Black,Arial,sans-serif;font-size:15px;color:#ffffff;font-weight:900;text-transform:uppercase;margin-top:4px;">Parking &amp; Prop Loading/Unloading</div>
+    </div>
+    <div style="padding:12px 20px;background:rgba(0,0,0,0.2);">
+      <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:10px;">
+        The Sandler Center for the Performing Arts has provided the following parking and prop loading/unloading guidelines. Please download and review the full document and share it with your prop team prior to arrival.
+      </div>
+      <div style="text-align:center;">
+        <a href="https://hub.wctedance.com/docs/sandler-parking-loading-2026.pdf" style="display:inline-block;background:linear-gradient(135deg,#fbbf24 0%,#d97706 100%);color:#1a0f4a;font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-decoration:none;padding:13px 32px;border-radius:30px;text-transform:uppercase;">&#8681; Download Parking &amp; Loading Guidelines</a>
+      </div>
+    </div>
+  </div>
+</td></tr>
+
+<!-- ═══ CLOSING ═══ -->
+<tr><td style="background:linear-gradient(135deg,#22145c 0%,#2d1b6b 100%);padding:24px 20px;border-top:2px solid #e91e8c;">
+  <div style="font-family:Arial Black,Arial,sans-serif;font-size:22px;font-weight:900;color:#ffffff;text-transform:uppercase;margin-bottom:12px;line-height:1.2;">
+    Find Your Magic.<br><span style="color:#e91e8c;">Be Inspired.</span>
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.75;margin-bottom:10px;">
+    We look forward to celebrating an incredible week of dance, growth, friendship, and achievement with all of our dancers, families, and studios. Thank you for making WCTE Nationals a part of your summer.
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.5);">Safe travels, and we&#8217;ll see you in Virginia Beach!</div>
+</td></tr>
+
+<!-- ═══ FOOTER ═══ -->
+<tr><td style="background:#0e0a22;padding:12px 20px;border-radius:0 0 10px 10px;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td valign="middle">
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.5);line-height:1.9;">
+        <strong style="color:rgba(255,255,255,0.7);font-size:13px;">World-Class Talent Experience, Inc.</strong><br>
+        110 East Broward Blvd., #1700 &middot; Fort Lauderdale, FL 33301<br>
+        <a href="tel:9547441556" style="color:#7c4fd4;text-decoration:none;">954.744.1556</a> &middot;
+        <a href="mailto:info@wctedance.com" style="color:#7c4fd4;text-decoration:none;">info@wctedance.com</a> &middot;
+        <a href="http://www.wctedance.com" style="color:#7c4fd4;text-decoration:none;">wctedance.com</a>
+      </div>
+    </td>
+    <td align="right" valign="middle">
+      <img src="https://i.imgur.com/dVRhs1J.png" alt="WCTE" width="80" style="display:block;height:auto;opacity:0.5;mix-blend-mode:screen;">
+    </td>
+  </tr></table>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+
+</body></html>`;
+}
+
+// ═══════════════════════════════════════
+// EMAIL TEMPLATE — NATIONALS: MYSTIC, CT
+// Source: Pre_Event_Director_Information_Mystic_.docx
+// ═══════════════════════════════════════
+function buildMysticEmail(studioName, event) {
+  const sn = studioName || 'Your Studio';
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WCTE National Championship — Mystic, CT</title>
+</head>
+<body style="margin:0;padding:0;background-color:#1a0f4a;font-family:Arial,Helvetica,sans-serif;">
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#1a0f4a;background-image:linear-gradient(160deg,#2d1b6b 0%,#1a0f4a 50%,#13111f 100%);padding:32px 16px;">
+<tr><td align="center">
+<table width="620" cellpadding="0" cellspacing="0" border="0" style="max-width:620px;width:100%;">
+
+<!-- ═══ HEADER ═══ -->
+<tr><td style="background:linear-gradient(135deg,#2d1b6b 0%,#1a0f4a 100%);padding:36px 40px 30px;border-radius:10px 10px 0 0;border-bottom:2px solid #e91e8c;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td valign="middle">
+      <div style="font-family:Arial,sans-serif;font-size:10px;letter-spacing:0.28em;color:#a87ee8;text-transform:uppercase;font-weight:700;margin-bottom:12px;">World-Class Talent Experience</div>
+      <img src="https://i.imgur.com/dVRhs1J.png" alt="WCTE" width="160" style="display:block;height:auto;margin-bottom:4px;mix-blend-mode:screen;">
+    </td>
+    <td align="right" valign="middle">
+      <div style="font-family:Arial,sans-serif;font-size:10px;letter-spacing:0.14em;color:#7c4fd4;text-transform:uppercase;text-align:right;line-height:2.0;font-weight:600;">National Championship<br><span style="color:#a87ee8;">2026 Season</span></div>
+    </td>
+  </tr></table>
+</td></tr>
+
+<!-- ═══ HERO / GREETING ═══ -->
+<tr><td style="background:linear-gradient(135deg,#22145c 0%,#2d1b6b 100%);padding:28px 40px 30px;">
+  <div style="font-family:Arial,sans-serif;font-size:10px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:10px;">Welcome</div>
+  <div style="font-family:Arial Black,Arial,sans-serif;font-size:24px;font-weight:900;color:#ffffff;line-height:1.2;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.01em;">
+    Greetings,<br><span style="color:#e91e8c;">${sn}</span>
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:14px;color:rgba(255,255,255,0.8);line-height:1.75;margin-bottom:14px;">
+    Welcome to the <strong style="color:#ffffff;">World-Class Talent Experience National Championship</strong> hosted in Mystic, Connecticut! We are excited to have you join us for an amazing week of dance, fun, and inspiration.
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Your National Championship Experience Includes:</div>
+  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Complimentary Master Classes</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Championship Participant Gifts</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Themed Days &amp; Activities</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">FREE High-Definition Digital Routine Videos</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">The World-Class Opening Number</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">National Title Showcase</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Fun &amp; Friendly Competition</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">The World-Class Elite Event</td>
+    </tr></table></td></tr>
+  </table>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.7;margin-top:14px;">Please review the National Championship Event Overview and share it with your dancers and families.</div>
+  <div style="margin-top:12px;margin-bottom:4px;">
+    <a href="https://hub.wctedance.com/docs/event-overview-ct.pdf" style="display:inline-block;background:linear-gradient(135deg,#e91e8c 0%,#c01070 100%);color:#ffffff;font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-decoration:none;padding:12px 28px;border-radius:30px;text-transform:uppercase;box-shadow:0 4px 16px rgba(233,30,140,0.35);">&#8681; Download Event Overview</a>
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.7;margin-top:12px;">If you have any questions, please contact our office at <a href="mailto:info@wctedance.com" style="color:#e91e8c;">info@wctedance.com</a>.</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.7;margin-top:10px;">Thank you for joining the EXPERIENCE. We can&#8217;t wait to be inspired!</div>
+</td></tr>
+
+<!-- ═══ EVENT DETAILS CARD ═══ -->
+<tr><td style="background:#13111f;padding:0;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td style="background:linear-gradient(135deg,#e91e8c 0%,#c01070 100%);padding:12px 20px;">
+        <div style="font-family:Arial,sans-serif;font-size:10px;letter-spacing:0.2em;color:rgba(255,255,255,0.9);text-transform:uppercase;font-weight:700;">Competition Location</div>
+      </td>
+    </tr>
+  </table>
+  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td style="padding:18px 20px 20px;vertical-align:top;">
+        <div style="font-family:Arial Black,Arial,sans-serif;font-size:15px;color:#ffffff;font-weight:900;text-transform:uppercase;margin-bottom:4px;">The Mystic Marriott Hotel &amp; Spa</div>
+        <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5;margin-bottom:10px;">625 North Road / Route 117, Groton, CT 06340</div>
+        <div style="font-family:Arial Black,Arial,sans-serif;font-size:14px;color:#e91e8c;font-weight:900;">Event Dates: July 13&#8211;17, 2026</div>
+      </td>
+    </tr>
+  </table>
+</td></tr>
+
+<!-- DIVIDER -->
+<tr><td style="background:#13111f;padding:0 20px;"><div style="border-top:1px solid rgba(255,255,255,0.07);"></div></td></tr>
+
+<!-- ═══ COMPETITION SCHEDULE ═══ -->
+<tr><td style="background:#13111f;padding:24px 20px 0;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Competition Event Schedule</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:14px;">
+    Studio competition schedules have been posted to your Studio Account. Please log into your Studio Account and view your studio schedule from your Main Menu Page.
+  </div>
+  <div style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:6px;padding:12px 16px;margin-bottom:24px;">
+    <div style="font-family:Arial,sans-serif;font-size:12px;color:#fde68a;line-height:1.65;">
+      <strong style="color:#fbbf24;">Entry Revision Deadline:</strong> Monday, July 6, 2026, at 12:00 PM. Entry revisions must be emailed to <a href="mailto:info@wctedance.com" style="color:#fde68a;">info@wctedance.com</a> by the deadline. Entry revision requests submitted onsite will not be honored under any circumstance. Please note that WCTE is unable to accommodate schedule requests. We appreciate your understanding and cooperation.
+    </div>
+  </div>
+</td></tr>
+
+<!-- DIVIDER -->
+<tr><td style="background:#13111f;padding:0 20px;"><div style="border-top:1px solid rgba(255,255,255,0.07);"></div></td></tr>
+
+<!-- ═══ VIP ACCESS ═══ -->
+<tr><td style="background:#13111f;padding:24px 20px 0;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">National Championship VIP Access</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:24px;">
+    VIP access is available for approved Studio Directors, Instructors, and Choreographers. Approved Studio Representatives will receive <strong style="color:#ffffff;">VIP lanyards</strong> during Studio Check-In. These lanyards provide access to backstage areas and all Master Classes throughout the event.
+  </div>
+</td></tr>
+
+<!-- ═══ MUSIC — ACCENT BAND ═══ -->
+<tr><td style="background:linear-gradient(135deg,#2d1b6b 0%,#4a2da0 100%);padding:28px 20px;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#a87ee8;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Music Submission</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.75;">
+    Studios must upload all music in <strong style="color:#ffffff;">MP3 format</strong> through their Studio Account. Please confirm that music has been assigned to each entry and verify all music prior to arrival. We strongly recommend bringing a backup copy of all music on a USB drive labeled with each routine name.
+  </div>
+</td></tr>
+
+<!-- ═══ DRESSING ROOMS ═══ -->
+<tr><td style="background:#13111f;padding:24px 20px 0;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Dressing Room Areas</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:12px;">
+    Dressing rooms will be assigned by studio and are based on the number of dancers registered with each studio. Designated areas within the dressing rooms will be labeled with each studio name. Once Master Classes and Opening Number rehearsals are complete in the early morning, additional dressing areas will become available.
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.5);line-height:1.7;margin-bottom:24px;border-left:2px solid #e91e8c;padding-left:12px;font-style:italic;">
+    Dressing rooms will be monitored by WCTE staff and venue personnel to ensure that areas are kept clean and that venue property is not damaged. We kindly ask all studios to help keep dressing room areas clean, organized, and respectful throughout the event.
+  </div>
+</td></tr>
+
+<!-- DIVIDER -->
+<tr><td style="background:#13111f;padding:0 20px;"><div style="border-top:1px solid rgba(255,255,255,0.07);"></div></td></tr>
+
+<!-- ═══ BACKSTAGE ETIQUETTE ═══ -->
+<tr><td style="background:#13111f;padding:24px 20px 0;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Backstage Etiquette</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:12px;">
+    Every act must check in with the Backstage Manager prior to performing. Please designate <strong style="color:#ffffff;">one dancer</strong> from each routine to check in with the Backstage Manager. When checking in, please communicate the following:
+  </div>
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:14px;">
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Routine Name</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">On-Stage or Off-Stage Start</td>
+    </tr></table></td></tr>
+    <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+      <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Prop Information</td>
+    </tr></table></td></tr>
+  </table>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.5);line-height:1.7;margin-bottom:24px;border-left:2px solid #e91e8c;padding-left:12px;font-style:italic;">
+    Once checked in, your routine is officially confirmed and ready to perform. Dancers backstage are expected to remain quiet, respectful, supportive, and to promote positive sportsmanship at all times.
+  </div>
+</td></tr>
+
+<!-- DIVIDER -->
+<tr><td style="background:#13111f;padding:0 20px;"><div style="border-top:1px solid rgba(255,255,255,0.07);"></div></td></tr>
+
+<!-- ═══ PROPS — UNIQUE TO MYSTIC ═══ -->
+<tr><td style="background:#13111f;padding:24px 20px 0;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Props</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:12px;">
+    Props may not be stored backstage during the competition. Props must be brought in for the routine and removed immediately after the routine is complete. There is ample parking behind the stage for trailers to park and store props as needed.
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.5);line-height:1.7;margin-bottom:24px;border-left:2px solid #e91e8c;padding-left:12px;font-style:italic;">
+    This policy is in place for the safety of all dancers, staff, and event personnel. We appreciate your cooperation in keeping backstage areas clear and safe throughout the event.
+  </div>
+</td></tr>
+
+<!-- DIVIDER -->
+<tr><td style="background:#13111f;padding:0 20px;"><div style="border-top:1px solid rgba(255,255,255,0.07);"></div></td></tr>
+
+<!-- ═══ THEME DAYS ═══ -->
+<tr><td style="background:#13111f;padding:24px 20px 0;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:10px;">Championship Theme Days</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:16px;">
+    Join the FUN and show your spirit throughout Nationals! We will be hosting themed days throughout the competition. Please refer to the National Event Overview for the schedule of activities, locations, and times. Additional surprise pop-up activities will occur throughout the competition. An award will be presented to the studio demonstrating the most Studio Spirit throughout the week.
+  </div>
+
+  <div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:12px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#2d1b6b,#4a2da0);padding:10px 16px;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;color:#a87ee8;text-transform:uppercase;">Monday, July 13 &#8212; Tropical Vibes</div>
+    <div style="padding:12px 16px;font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;">Kick off Nationals with sunshine, energy, and island-inspired fun.</div>
+  </div>
+  <div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:12px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#2d1b6b,#4a2da0);padding:10px 16px;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;color:#a87ee8;text-transform:uppercase;">Tuesday, July 14 &#8212; Jungle Beat</div>
+    <div style="padding:12px 16px;font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;">Bring the animal print, bold colors, and fierce energy.</div>
+  </div>
+  <div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:12px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#2d1b6b,#4a2da0);padding:10px 16px;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;color:#a87ee8;text-transform:uppercase;">Wednesday, July 15 &#8212; Studio Spirit Takeover</div>
+    <div style="padding:12px 16px;font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;">Show your studio pride as you take the stage for an action-packed day! Don&#8217;t forget to participate in our Studio Spirit Showcase, where studios can decorate their spirit tables, share their dance family photos, and celebrate the dance season. Studios will have designated areas to set up their spirit tables &#8212; approximately 4&#8211;6 feet. <strong style="color:#ffffff;">No balloons, confetti, or glitter are allowed.</strong> Bring the energy, build the excitement, and compete for the ultimate Studio Spirit Award!</div>
+  </div>
+  <div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:12px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#2d1b6b,#4a2da0);padding:10px 16px;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;color:#a87ee8;text-transform:uppercase;">Thursday, July 16 &#8212; Magic Awaits</div>
+    <div style="padding:12px 16px;font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;">A day of dreams, dance, and Disney-inspired magic!</div>
+  </div>
+  <div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:24px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#2d1b6b,#4a2da0);padding:10px 16px;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;color:#a87ee8;text-transform:uppercase;">Friday, July 17 &#8212; The Premiere Red Carpet Elite Event</div>
+    <div style="padding:12px 16px;font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;">The best of the best will re-compete to be honored as National Division Champions. Business casual attire is optional.</div>
+  </div>
+</td></tr>
+
+<!-- DIVIDER -->
+<tr><td style="background:#13111f;padding:0 20px;"><div style="border-top:1px solid rgba(255,255,255,0.07);"></div></td></tr>
+
+<!-- ═══ PARENT SHOWCASE ═══ -->
+<tr><td style="background:#13111f;padding:24px 20px 0;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Parent Showcase</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:24px;">
+    The Parent Showcase will be held after the final group awards ceremony during Nationals Week. Studios interested in participating must email <a href="mailto:info@wctedance.com" style="color:#e91e8c;">info@wctedance.com</a> to register by <strong style="color:#ffffff;">Friday, June 26, 2026</strong>. Routines must be no longer than <strong style="color:#ffffff;">1 to 1.5 minutes</strong> in length. Music must be emailed to our office prior to the event.
+  </div>
+</td></tr>
+
+<!-- ═══ NATIONAL TITLE SHOWCASE ═══ -->
+<tr><td style="background:#13111f;padding:0 20px;">
+  <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:24px;margin-bottom:24px;">
+    <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">National Title Showcase</div>
+    <div style="background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);border-radius:6px;padding:12px 16px;margin-bottom:14px;">
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:#fca5a5;line-height:1.65;">
+        <strong style="color:#f87171;">Kindly note:</strong> Registration for the 2026 Title Division has closed. No additional Title registration will be accepted.
+      </div>
+    </div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:14px;">The National Title Showcase consists of two components:</div>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr><td style="padding:4px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+        <td width="24" style="font-family:Arial,sans-serif;font-size:12px;color:#e91e8c;font-weight:700;vertical-align:top;">1.</td>
+        <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;"><strong style="color:#ffffff;">Standard Solo Performance</strong> during the dancer&#8217;s scheduled Solo Competition Session</td>
+      </tr></table></td></tr>
+      <tr><td style="padding:4px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+        <td width="24" style="font-family:Arial,sans-serif;font-size:12px;color:#e91e8c;font-weight:700;vertical-align:top;">2.</td>
+        <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;"><strong style="color:#ffffff;">Title Presentation Showcase</strong>, performed during the World-Class Elite Event on Friday, July 17, 2026, at 3:00 PM</td>
+      </tr></table></td></tr>
+    </table>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.75;margin-top:12px;margin-bottom:8px;">Title Participants will:</div>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:14px;">
+      <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+        <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+        <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Introduce themselves</td>
+      </tr></table></td></tr>
+      <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+        <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+        <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Answer an age-appropriate dance-related question</td>
+      </tr></table></td></tr>
+      <tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr>
+        <td width="20" style="color:#e91e8c;font-size:13px;vertical-align:top;padding-top:1px;font-weight:700;">&#10003;</td>
+        <td style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55;">Perform a brief title presentation combination</td>
+      </tr></table></td></tr>
+    </table>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.75;margin-bottom:10px;">The Title Presentation Combination should be approximately <strong style="color:#ffffff;">20 seconds</strong> in length and must represent a different dance style than the dancer&#8217;s solo routine. For example, if the dancer&#8217;s solo routine is Contemporary, the title presentation combination may not be Contemporary; however, Pointe or Jazz would be allowed. Title Presentations are performed <strong style="color:#ffffff;">without music</strong> and in <strong style="color:#ffffff;">dance class attire</strong>.</div>
+    <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6;margin-bottom:10px;font-style:italic;">Please note: Any routine listed as &#8220;TITLE PRESENTATION&#8221; on the schedule refers to this portion of the competition. All Title Presentations will be scheduled to perform on Friday, July 17, 2026, at 3:00 PM during the Elite Event.</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.75;">Semi-casual attire is recommended for the National Title Awards Presentation during the Elite Event.</div>
+  </div>
+</td></tr>
+
+<!-- ═══ PHOTOGENIC ═══ -->
+<tr><td style="background:#13111f;padding:0 20px;">
+  <div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:28px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#2d1b6b,#4a2da0);padding:11px 18px;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.14em;color:#a87ee8;text-transform:uppercase;">National Photogenic Division</div>
+    <div style="padding:16px 18px;">
+      <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.75;margin-bottom:10px;">Registered dancers may participate in the National Photogenic Competition. Photos must be submitted to the Front Lobby Registration Area.</div>
+      <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);"><strong style="color:#ffffff;">Registration Fee:</strong> $65 per photo entry.</div>
+    </div>
+  </div>
+</td></tr>
+
+<!-- ═══ OPENING NUMBER ═══ -->
+<tr><td style="background:#13111f;padding:0 20px;">
+  <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:24px;margin-bottom:24px;">
+    <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:10px;">World-Class Opening Number</div>
+    <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:10px;font-style:italic;"><strong style="color:rgba(255,255,255,0.7);">Pre-Registered Dance Company</strong> &#8212; Registration has closed and no additional registration will be accepted.</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:12px;">We are excited to present our showstopping World-Class Opening Number! The Opening Number will premiere on <strong style="color:#ffffff;">Friday, July 17, 2026, at 3:00 PM</strong>, kicking off the World-Class Elite Event.</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:14px;">All participating dancers are required to attend scheduled rehearsals throughout Nationals Week. Rehearsal schedules can be found in the attached National Event Overview. Please make sure dancers arrive on time and prepared for each rehearsal. We encourage dancers to bring water and snacks. Scheduled breaks will be provided.</div>
+    <div style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:6px;padding:12px 16px;margin-bottom:16px;">
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:#fde68a;line-height:1.65;">
+        <strong style="color:#fbbf24;">Please note:</strong> Rehearsals are closed to the public. Studio Directors, instructors, parents, families, and friends will not be permitted to observe rehearsals. Dancers must check in upon arrival. All rehearsals are mandatory.
+      </div>
+    </div>
+    <div style="font-family:Arial Black,Arial,sans-serif;font-size:13px;color:#ffffff;font-weight:900;text-transform:uppercase;margin-bottom:8px;">Performance Attire</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:10px;">Dancers are required to wear <strong style="color:#ffffff;">all black dance class attire</strong> for the Opening Number performance on <strong style="color:#ffffff;">Friday, July 17, 2026, at 3:00 PM</strong>. Acceptable attire includes: black dance tops, black shorts, black dance pants, black leggings, black leotards. Tights are optional. We recommend dance attire that dancers are comfortable performing in.</div>
+  </div>
+</td></tr>
+
+<!-- ═══ MASTER CLASSES / AMBITION ═══ -->
+<tr><td style="background:linear-gradient(135deg,#2d1b6b 0%,#4a2da0 100%);padding:28px 20px;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#a87ee8;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Complimentary Master Classes</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.75;margin-bottom:12px;">
+    Registered dancers are encouraged to participate in our exciting lineup of complimentary Master Classes offered throughout the Championship Event. Master Classes are complimentary for all registered dancers, and no prior registration is required.
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.75;margin-bottom:12px;">
+    Family and friends may purchase an Observer Wristband for a one-time fee of <strong style="color:#ffffff;">$20 per person</strong>, granting unlimited Master Class observation access throughout the event. Wristbands may be purchased at dancer check-in. Parents and observers will not have access to dance rooms without a wristband. Studio Directors and Instructors are welcome to observe and participate in Master Classes at no charge.
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.15);padding-top:14px;margin-top:14px;">
+    <div style="font-family:Arial Black,Arial,sans-serif;font-size:13px;color:#ffffff;font-weight:900;text-transform:uppercase;margin-bottom:8px;">AMBITION Apprentices</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);line-height:1.7;">2026 Regional AMBITION Apprentices who have registered and confirmed are invited to assist during designated Master Classes. Please arrive early to meet instructors and prepare for class. We encourage Apprentices to wear their official AMBITION Apprentice T-shirt when assisting. Refer to the National Event Overview for class schedules and dance styles.</div>
+  </div>
+</td></tr>
+
+<!-- ═══ ELITE EVENT ═══ -->
+<tr><td style="background:#13111f;padding:24px 20px 0;">
+  <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">The Elite Event: The Premier Invitational Championship</div>
+  <div style="font-family:Arial Black,Arial,sans-serif;font-size:16px;color:#ffffff;font-weight:900;text-transform:uppercase;margin-bottom:10px;">World &amp; Class Division Eligible</div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:12px;">
+    National Championships will culminate in <strong style="color:#ffffff;">The Elite Event on Friday, July 17, 2026 at 3:00 PM</strong>, WCTE&#8217;s most prestigious and celebrated championship experience. This exclusive invitational event brings together the very best of the best from across the National Championship to compete for the honor of being crowned a National Division Champion.
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:12px;">
+    Throughout Nationals, the highest-scoring studios and routines in the World and Class Divisions will earn an invitation to return to the stage and re-compete in this extraordinary championship showcase. The Elite Event is designed to recognize excellence, celebrate achievement, and honor the inspiring talent that defines WCTE.
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6;margin-bottom:24px;font-style:italic;">
+    Please note: Final Elite Event eligibility by division is based on final event registration. To ensure a competitive championship experience, WCTE reserves the right to combine age groups, levels, or divisions in the event of limited studio representation or participation within a division.
+  </div>
+
+  <div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:14px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#2d1b6b,#4a2da0);padding:11px 18px;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.14em;color:#a87ee8;text-transform:uppercase;">Small Groups &amp; Large Groups &#8212; World and Class Divisions</div>
+    <div style="padding:12px 16px;">
+      <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:8px;">Invitations will be extended to the highest-scoring routines in the following divisions: Petite Small Groups &amp; Large Groups/Lines; Junior Small Groups &amp; Large Groups/Lines; Teen Small Groups &amp; Large Groups; Senior Small Groups &amp; Large Groups.</div>
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:6px;">Each studio may have no more than one entry invited in each division.</div>
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:6px;">In the event a division has limited studio representation or participation, WCTE reserves the right to combine divisions to ensure a meaningful and competitive championship experience.</div>
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;">All previous competition scores will be discarded. Elite Event adjudication will begin with a clean slate, and the routine earning the highest rank in its age and level division will be crowned the National Division Champion and honored with Grand Awards recognition.</div>
+    </div>
+  </div>
+
+  <div style="border:1px solid rgba(255,255,255,0.1);border-radius:8px;margin-bottom:28px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#2d1b6b,#4a2da0);padding:11px 18px;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.14em;color:#a87ee8;text-transform:uppercase;">Line &amp; Production Divisions &#8212; Teen &amp; Senior</div>
+    <div style="padding:12px 16px;">
+      <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:8px;">Invitations will be extended to the highest-scoring entries in: Teen/Senior Line &#8212; World/Class; Teen/Senior Production &#8212; World/Class.</div>
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:6px;">Each studio may have no more than one entry invited in each age division.</div>
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:6px;">In the event a division has limited studio representation or participation, WCTE reserves the right to combine age groups, levels, Line divisions, Production divisions, or other Elite Event divisions as necessary.</div>
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;">Previous scores will be discarded, and champions will be determined solely by Elite Event adjudication. The highest-ranked routine in each division will be recognized as a National Division Champion and honored with Grand Awards recognition.</div>
+    </div>
+  </div>
+</td></tr>
+
+<!-- ═══ STUDIO OF THE YEAR ═══ -->
+<tr><td style="background:#13111f;padding:0 20px;">
+  <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:24px;margin-bottom:24px;">
+    <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Studio of the Year</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;">The coveted title of Studio of the Year will be awarded during The Elite Event. This distinguished honor recognizes exceptional achievement, consistency, and excellence throughout the National Championship. Studio of the Year will be calculated using each studio&#8217;s five highest-scoring group routines with four or more dancers and will be announced as part of this premier championship celebration.</div>
+  </div>
+</td></tr>
+
+<!-- ═══ LIVESTREAM ═══ -->
+<tr><td style="background:#13111f;padding:0 20px;">
+  <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:24px;margin-bottom:24px;">
+    <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Password-Protected Livestream</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.75;margin-bottom:14px;">
+      WCTE is pleased to offer a complimentary password-protected livestream of the competition. The livestream can be accessed through <strong style="color:#ffffff;">wctedance.com</strong>. The livestream will begin approximately 10 minutes prior to each competition session. Please feel free to share the password with your studio families and supporters.
+    </div>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td style="background:rgba(124,79,212,0.2);border:1px solid rgba(124,79,212,0.4);border-radius:6px;padding:14px 18px;">
+        <table cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+          <td style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.8);font-weight:600;">Livestream Password</td>
+          <td align="right"><span style="font-family:'Courier New',monospace;font-size:15px;font-weight:700;color:#ffffff;background:rgba(233,30,140,0.25);padding:5px 12px;border-radius:4px;letter-spacing:0.06em;border:1px solid rgba(233,30,140,0.4);">wctemagic!</span></td>
+        </tr></table>
+      </td>
+    </tr></table>
+  </div>
+</td></tr>
+
+<!-- ═══ SOUVENIRS / WCTE GOES GREEN ═══ -->
+<tr><td style="background:#13111f;padding:0 20px;">
+  <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:24px;margin-bottom:24px;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="48%" style="vertical-align:top;padding-right:14px;">
+        <div style="font-family:Arial Black,Arial,sans-serif;font-size:13px;color:#ffffff;font-weight:900;text-transform:uppercase;margin-bottom:8px;">National Championship Souvenirs</div>
+        <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;">Take home a piece of the National Championship experience! Official event souvenirs will be available for purchase in the lobby throughout the event.</div>
+      </td>
+      <td width="4%"></td>
+      <td width="48%" style="vertical-align:top;padding-left:14px;border-left:1px solid rgba(255,255,255,0.08);">
+        <div style="font-family:Arial Black,Arial,sans-serif;font-size:13px;color:#ffffff;font-weight:900;text-transform:uppercase;margin-bottom:8px;">WCTE Goes Green</div>
+        <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;">National Championship Programs will be available digitally and free of charge. QR codes posted throughout the venue will provide instant access to event schedules. Studio score sheets will be available through your Studio Account following the event. Judges&#8217; critiques will be available through the Studio Account to the Studio Director within 3&#8211;4 days following the conclusion of the event.</div>
+      </td>
+    </tr></table>
+  </div>
+</td></tr>
+
+<!-- ═══ PHOTOGRAPHY ═══ -->
+<tr><td style="background:#13111f;padding:0 20px;">
+  <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:24px;margin-bottom:24px;">
+    <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:0.22em;color:#e91e8c;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Photography &amp; Videography</div>
+    <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.75;">Every registered participant will receive complimentary high-definition digital videos and photos of their performances.</div>
+  </div>
+</td></tr>
+
+<!-- ═══ CLOSING ═══ -->
+<tr><td style="background:linear-gradient(135deg,#22145c 0%,#2d1b6b 100%);padding:30px 20px;border-top:2px solid #e91e8c;">
+  <div style="font-family:Arial Black,Arial,sans-serif;font-size:22px;font-weight:900;color:#ffffff;text-transform:uppercase;margin-bottom:12px;line-height:1.2;">
+    Find Your Magic.<br><span style="color:#e91e8c;">Be Inspired.</span>
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.75;margin-bottom:16px;">
+    We look forward to celebrating an incredible week of dance, growth, friendship, and achievement with all of our dancers, families, and studios. Thank you for making WCTE Nationals a part of your summer.
+  </div>
+  <div style="font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.5);">Safe travels, and we&#8217;ll see you in Mystic!</div>
+</td></tr>
+
+<!-- ═══ FOOTER ═══ -->
+<tr><td style="background:#0e0a22;padding:22px 20px;border-radius:0 0 10px 10px;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td valign="middle">
+      <div style="font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.5);line-height:1.9;">
+        <strong style="color:rgba(255,255,255,0.7);font-size:13px;">World-Class Talent Experience, Inc.</strong><br>
+        110 East Broward Blvd., #1700 &middot; Fort Lauderdale, FL 33301<br>
+        <a href="tel:9547441556" style="color:#7c4fd4;text-decoration:none;">954.744.1556</a> &middot;
+        <a href="mailto:info@wctedance.com" style="color:#7c4fd4;text-decoration:none;">info@wctedance.com</a> &middot;
+        <a href="http://www.wctedance.com" style="color:#7c4fd4;text-decoration:none;">wctedance.com</a>
+      </div>
+    </td>
+    <td align="right" valign="middle">
+      <img src="https://i.imgur.com/dVRhs1J.png" alt="WCTE" width="80" style="display:block;height:auto;opacity:0.5;mix-blend-mode:screen;">
+    </td>
+  </tr></table>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+
+</body></html>`;
+}
+
+// ═══════════════════════════════════════
 // SEND ENGINE
 // ═══════════════════════════════════════
 async function startSend() {
@@ -1299,11 +2265,12 @@ async function startSend() {
   document.getElementById('sendStatus').textContent = `Sending to ${queue.length} studio(s)...`;
 
   const event = getEventData();
+  const activeTemplate = getActiveTemplate();
   let done = 0;
 
   for (const studio of queue) {
     updateStudioStatus(studio.id, 'sending');
-    const html = minifyHTML(generateEmailHTML(studio.name, event));
+    const html = minifyHTML(buildEmailForTemplate(activeTemplate, studio.name, event));
     try {
       await emailjs.send(EJS_SERVICE_ID, EJS_TEMPLATE_ID, {
         to_email: studio.email,
@@ -1469,7 +2436,7 @@ async function resendEntry(entryId) {
   if (!entry) return;
   const event = getEventData();
   const studio = { id: entry.id, name: entry.studioName, email: entry.email };
-  const html = minifyHTML(generateEmailHTML(studio.name, event));
+  const html = minifyHTML(buildEmailForTemplate(getActiveTemplate(), studio.name, event));
   try {
     await emailjs.send(EJS_SERVICE_ID, EJS_TEMPLATE_ID, { to_email: studio.email, html_body: html });
     logEntry(studio, event.eventName, 'sent', '');
